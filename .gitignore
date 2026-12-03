@@ -1,0 +1,4 @@
+upload_to_github.ps1
+upload_to_github_v2.ps1
+.env
+node_modules/

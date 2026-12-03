@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wedding Invitation of Uzad's Marriage</title>
+  
+  <meta name="description" content="Wedding Invitation of Uzad's Marriage">
+  <meta name="keywords" content="wedding invitation, Uzad, Shaik Uzma Fathima, Syed Asad Hussain, digital wedding card">
+  <meta name="author" content="Shaik Mohammed Yousuf Family">
+  
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdulmannan26.github.io/Wedding-Website/">
+  <meta property="og:title" content="Wedding Invitation of Uzad's Marriage">
+  <meta property="og:description" content="Tap to open the wedding invitation.">
+  <meta property="og:image" content="https://abdulmannan26.github.io/Wedding-Website/public/assets/wedding-card.jpg">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wedding Invitation of Uzad's Marriage">
+  <meta name="twitter:description" content="Tap to open the wedding invitation.">
+  <meta name="twitter:image" content="https://abdulmannan26.github.io/Wedding-Website/public/assets/wedding-card.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2371352b'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="lang-en">
+
+  <!-- Damask Geometric Watermark -->
+  <div class="bg-watermark"></div>
+
+  <!-- SVG ClipPaths & Icons Definitions -->
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+    <defs>
+      <!-- Heart ClipPath for Scratch Card -->
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.96 C0.5,0.96 0.06,0.70 0.06,0.36 C0.06,0.18 0.20,0.06 0.32,0.06 C0.42,0.06 0.48,0.14 0.5,0.24 C0.52,0.14 0.58,0.06 0.68,0.06 C0.80,0.06 0.94,0.18 0.94,0.36 C0.94,0.70 0.5,0.96 0.5,0.96 Z"></path>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Confetti Canvas for Scratch Reveal -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Gentle Falling Rose Petals Canvas -->
+  <canvas id="rose-petals-canvas" class="rose-petals-canvas"></canvas>
+
+  <!-- Background Music Audio Element (fallback) -->
+  <audio id="bg-audio" preload="auto">
+    <source src="public/assets/track2.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Navigation Controls -->
+  <aside class="floating-controls" aria-label="Page controls">
+    <!-- Language Toggle Button -->
+    <button id="lang-toggle-btn" class="floating-btn lang-switch-btn" title="Toggle English / Urdu" aria-label="Toggle language between English and Urdu">
+      <span id="lang-label">اردو</span>
+    </button>
+    
+    <!-- Audio Mute / Unmute Button -->
+    <button id="audio-toggle-btn" class="floating-btn" title="Toggle Background Music" aria-label="Toggle background music">
+      <div class="sound-wave">
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+        <span class="sound-bar"></span>
+      </div>
+    </button>
+  </aside>
+
+  <!-- ========================================================
+       HERO / 3D VIDEO REVEAL SECTION
+       ======================================================== -->
+  <section class="hero-section" id="hero">
+    <!-- 3D Video of Palace Doors Opening -->
+    <video id="hero-video" class="hero-video" playsinline muted preload="auto" poster="public/assets/royal-crest-welcome-bg.jpg">
+      <source src="public/assets/royal-crest.mp4" type="video/mp4">
+    </video>
+
+    <!-- Tap To Open Invitation Wax Seal Overlay -->
+    <div id="open-overlay" class="open-invitation-overlay" role="button" tabindex="0" aria-label="Tap to open wedding invitation">
+      <!-- Delicate royal corner filigree frame -->
+      <div class="portal-vignette-frame" aria-hidden="true">
+        <span class="portal-corner portal-corner-tl"></span>
+        <span class="portal-corner portal-corner-tr"></span>
+        <span class="portal-corner portal-corner-bl"></span>
+        <span class="portal-corner portal-corner-br"></span>
+      </div>
+
+      <div class="portal-ambient-glow" aria-hidden="true"></div>
+
+      <div class="portal-centerpiece">
+        <!-- Expanding golden ripple rings -->
+        <span class="portal-ripple portal-ripple-1" aria-hidden="true"></span>
+        <span class="portal-ripple portal-ripple-2" aria-hidden="true"></span>
+
+        <!-- Rotating ornate filigree halo -->
+        <svg class="portal-mandala-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="portalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4c2"/>
+              <stop offset="50%" stop-color="#e5c365"/>
+              <stop offset="100%" stop-color="#b8860b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="113" fill="none" stroke="url(#portalGoldGrad)" stroke-width="0.9" stroke-dasharray="3 6" opacity="0.78"/>
+          <circle cx="120" cy="120" r="103" fill="none" stroke="url(#portalGoldGrad)" stroke-width="0.7" opacity="0.45"/>
+        </svg>
+
+        <div class="wax-seal">
+          <div class="wax-seal-pulse-ring"></div>
+          <div class="wax-seal-shimmer" aria-hidden="true"></div>
+          <div class="wax-inner-crest">
+            <span class="monogram-logo-side">
+              <span class="mono-letter">U</span>
+              <span class="mono-amp">&amp;</span>
+              <span class="mono-letter">A</span>
+            </span>
+          </div>
+          <span class="wax-seal-text" data-en="OPEN" data-ur="کھولیں">OPEN</span>
+          <span class="wax-seal-subtext" data-en="Invitation" data-ur="دعوت نامہ">Invitation</span>
+        </div>
+      </div>
+
+      <p class="open-prompt-text">
+        <span data-en="✦ TAP TO OPEN INVITATION ✦" data-ur="✦ دعوت نامہ کھولنے کے لیے کلک کریں ✦">✦ TAP TO OPEN INVITATION ✦</span>
+      </p>
+      <p class="open-prompt-sub" data-en="With Blessings &amp; Royal Celebration" data-ur="دعاؤں اور مسرتوں بھری دعوت">
+        With Blessings &amp; Royal Celebration
+      </p>
+    </div>
+
+    <!-- Revealed Couple Names Title Content (Revealed after video doors open) -->
+    <div id="hero-revealed" class="hero-revealed-content">
+      <div class="royal-crest-badge">
+        <span class="monogram-logo-side dark">
+          <span class="mono-letter">U</span>
+          <span class="mono-amp">&amp;</span>
+          <span class="mono-letter">A</span>
+        </span>
+      </div>
+      
+      <p class="hero-bismillah" data-en="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" data-ur="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ">
+        بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+      </p>
+      
+      <p class="hero-insha-allah" data-en="✦ INSHA ALLAH ✦" data-ur="✦ ان شاء اللہ ✦">
+        ✦ INSHA ALLAH ✦
+      </p>
+
+      <p class="hero-family-title" data-en="From KMY's Family" data-ur="کے ایم وائی خاندان کی جانب سے">
+        From KMY's Family
+      </p>
+
+      <p class="hero-invitation-line" data-en="We are getting married" data-ur="شادی خانہ آبادی">
+        We are getting married
+      </p>
+
+      <div class="hero-divider">
+        <div class="line"></div>
+        <svg class="dot" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="line"></div>
+      </div>
+
+      <!-- Groom -->
+      <h1 class="couple-name" data-en="Shaik Uzma Fathima" data-ur="شیخ عظمیٰ فاطمہ">
+        Shaik Uzma Fathima
+      </h1>
+      <p class="couple-subtext" data-en="B.Tech. CSE&#10;D/o. Mrs. &amp; Mr. Shaik Mohammed Yousuf" data-ur="بی ٹیک سی ایس ای&#10;بنت محترمہ و جناب شیخ محمد یوسف">
+        B.Tech. CSE<br>D/o. Mrs. &amp; Mr. Shaik Mohammed Yousuf
+      </p>
+
+      <p class="couple-ampersand" data-en="&" data-ur="کے ساتھ">&</p>
+
+      <!-- Bride -->
+      <h1 class="couple-name" data-en="Syed Asad Hussain" data-ur="سید اسد حسین">
+        Syed Asad Hussain
+      </h1>
+      <p class="couple-subtext" data-en="B.Tech. CSE&#10;S/o. Syed Sadiq Hussain (Saudi Arabia)" data-ur="بی ٹیک سی ایس ای&#10;ولد سید صادق حسین (سعودی عرب)">
+        B.Tech. CSE<br>S/o. Syed Sadiq Hussain (Saudi Arabia)
+      </p>
+    </div>
+
+    <!-- Animated Scroll Down Indicator -->
+    <a href="#welcome" id="scroll-btn" class="scroll-indicator">
+      <span data-en="SCROLL" data-ur="نیچے دیکھیں">SCROLL</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- ========================================================
+       MAIN INVITATION CONTENT WRAPPER
+       ======================================================== -->
+  <main class="content-wrapper" id="welcome">
+    
+    <!-- 1. WELCOME & FAMILY SOLICITATION SECTION -->
+    <section class="section-container" aria-label="Welcome and Invitation Details">
+      <div class="ornate-card welcome-card">
+        <!-- Floral Corner Ornaments -->
+        <svg class="corner-ornament top-left" viewBox="0 0 100 100" fill="none">
+          <path d="M5 5C5 5 20 10 30 25C40 40 35 55 25 60C15 65 10 55 15 45C20 35 35 30 45 35C55 40 50 55 40 60" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M10 2C10 2 25 8 32 20C39 32 36 42 30 46" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+          <circle cx="30" cy="25" r="2" fill="currentColor"/>
+          <circle cx="25" cy="60" r="1.5" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament top-right" viewBox="0 0 100 100" fill="none">
+          <path d="M5 5C5 5 20 10 30 25C40 40 35 55 25 60C15 65 10 55 15 45C20 35 35 30 45 35C55 40 50 55 40 60" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M10 2C10 2 25 8 32 20C39 32 36 42 30 46" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/>
+          <circle cx="30" cy="25" r="2" fill="currentColor"/>
+        </svg>
+        <svg class="corner-ornament bottom-left" viewBox="0 0 100 100" fill="none">
+          <path d="M5 5C5 5 20 10 30 25C40 40 35 55 25 60C15 65 10 55 15 45C20 35 35 30 45 35C55 40 50 55 40 60" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <svg class="corner-ornament bottom-right" viewBox="0 0 100 100" fill="none">
+          <path d="M5 5C5 5 20 10 30 25C40 40 35 55 25 60C15 65 10 55 15 45C20 35 35 30 45 35C55 40 50 55 40 60" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+
+        <p class="arabic-bismillah" data-en="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" data-ur="بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ">
+          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        </p>
+        <p class="bismillah-translation" data-en="In the name of Allah the most Beneficent and Merciful" data-ur="اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے">
+          In the name of Allah the most Beneficent and Merciful
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <!-- Parents / Hosts Info -->
+        <div class="hosts-box">
+          <p class="family-badge" data-en="✦ FROM KMY'S FAMILY ✦" data-ur="✦ کے ایم وائی خاندان کی جانب سے ✦">
+            ✦ FROM KMY'S FAMILY ✦
+          </p>
+          <h2 class="hosts-title" data-en="Mrs. &amp; Mr. Shaik Mohammed Yousuf" data-ur="محترمہ و جناب شیخ محمد یوسف">
+            Mrs. &amp; Mr. Shaik Mohammed Yousuf
+          </h2>
+          <p class="hosts-address" data-en="Fruit Merchant No. 20, Jamiya Mango Yard, Rayachoti." data-ur="فروٹ مرچنٹ، نمبر 20، جامعہ مینگو یارڈ، رائےچوٹی">
+            Fruit Merchant No. 20, Jamiya Mango Yard, Rayachoti.
+          </p>
+        </div>
+
+        <!-- Solicitation Text -->
+        <p class="solicitation-text" data-en="Solicit Your Gracious presence to bless the couple on the auspicious occasion of the Marriage of our Eldest Daughter" data-ur="اپنی معزز و قیمتی موجودگی سے اس مبارک موقع پر ہماری بڑی صاحبزادی کی شادی کے سلسلے میں ہمیں شرف بخشیں۔">
+          Solicit Your Gracious presence to bless the couple on the auspicious occasion of the Marriage of our Eldest Daughter
+        </p>
+
+        <!-- Minimalist Muslim Couple Art Accent -->
+        <div class="welcome-couple-art">
+          <img src="public/assets/ref-couple.jpg" alt="Royal Muslim bride and groom illustration" loading="lazy" decoding="async">
+        </div>
+
+        <!-- Wave divider SVG -->
+        <svg class="mt-6 mx-auto opacity-35" width="280" height="24" viewBox="0 0 400 40" fill="none">
+          <path d="M0 20 Q50 5 100 20 Q150 35 200 20 Q250 5 300 20 Q350 35 400 20" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE HEART SCRATCH CARD SECTION -->
+    <section class="section-container" aria-label="Scratch Card Reveal">
+      <div class="ornate-card text-center">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <h2 id="scratch-heading" class="section-title" data-en="Scratch to Reveal" data-ur="تاریخ دیکھنے کے لیے کھرچیں">
+          Scratch to Reveal
+        </h2>
+        <p class="section-subtitle" data-en="Our Forever Begins" data-ur="ہماری نئی زندگی کا آغاز">
+          Our Forever Begins
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <!-- Heart Scratch Card Container -->
+        <div class="scratch-card-wrapper">
+          <div class="scratch-card-container">
+            <!-- Revealed Content Under Scratch Canvas -->
+            <div class="scratch-revealed-content">
+              <span class="scratch-revealed-title" data-en="SAVE THE DATE" data-ur="تاریخ محفوظ کریں">SAVE THE DATE</span>
+              <span class="scratch-revealed-date" data-en="27 DEC" data-ur="27 دسمبر">27 DEC</span>
+              <span class="scratch-revealed-year">2026</span>
+              <span class="scratch-revealed-location" data-en="Rayachoty, Andhra Pradesh" data-ur="رائےچوٹی، آندھرا پردیش">Rayachoty, Andhra Pradesh</span>
+            </div>
+            <!-- Canvas Scratch Surface -->
+            <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+          </div>
+        </div>
+
+        <p id="scratch-hint-text" class="scratch-hint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span data-en="Swipe or scratch with your finger/cursor" data-ur="اپنی انگلی یا ماؤس سے کھرچیں">Swipe or scratch with your finger/cursor</span>
+        </p>
+
+        <!-- Action Buttons: Add to Calendar & View Physical Card -->
+        <div class="scratch-actions">
+          <button id="add-to-calendar-btn" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span data-en="Save to Calendar" data-ur="کیلنڈر میں محفوظ کریں">Save to Calendar</span>
+          </button>
+
+          <button id="view-card-btn" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span data-en="View Original Card" data-ur="اصل دعوت نامہ کارڈ دیکھیں">View Original Card</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE COUNTDOWN TIMER SECTION -->
+    <section class="section-container" aria-label="Wedding Countdown">
+      <div class="ornate-card">
+        <svg class="section-icon" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <h2 class="section-title" data-en="Counting Down the Moments" data-ur="لمحوں کا انتظار">
+          Counting Down the Moments
+        </h2>
+        <p class="section-subtitle" data-en="Until We Say 'Qubool Hai'" data-ur="نکاح کے مبارک لمحات تک">
+          Until We Say 'Qubool Hai'
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <div class="countdown-grid">
+          <div class="countdown-box">
+            <span id="days" class="countdown-number">00</span>
+            <span class="countdown-label" data-en="Days" data-ur="دن">Days</span>
+          </div>
+          <div class="countdown-box">
+            <span id="hours" class="countdown-number">00</span>
+            <span class="countdown-label" data-en="Hours" data-ur="گھنٹے">Hours</span>
+          </div>
+          <div class="countdown-box">
+            <span id="minutes" class="countdown-number">00</span>
+            <span class="countdown-label" data-en="Minutes" data-ur="منٹ">Minutes</span>
+          </div>
+          <div class="countdown-box">
+            <span id="seconds" class="countdown-number">00</span>
+            <span class="countdown-label" data-en="Seconds" data-ur="سیکنڈ">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EVENTS PROGRAM / TIMELINE SECTION -->
+    <section class="section-container" aria-label="Wedding Events Schedule">
+      <div class="ornate-card">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <h2 class="section-title" data-en="Wedding Program" data-ur="پروگرام تقریب">
+          Wedding Program
+        </h2>
+        <p class="section-subtitle" data-en="Itinerary of Blessed Occasions" data-ur="مبارک تقریبات کی تفصیل">
+          Itinerary of Blessed Occasions
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <div class="timeline-wrapper">
+          <!-- Event 1: MEHFIL-E-NIKAH -->
+          <article class="timeline-event-card timeline-item">
+            <div class="timeline-card-header">
+              <div class="timeline-badge" data-en="Day 1 • Auspicious Nikah" data-ur="پہلا دن • محفل نکاح">Day 1 • Auspicious Nikah</div>
+              <h3 class="timeline-event-title" data-en="INSHA ALLAH MEHFIL-E-NIKAH" data-ur="ان شاء الله محفل نکاح">INSHA ALLAH MEHFIL-E-NIKAH</h3>
+              <div class="timeline-ref-art timeline-ref-masjid">
+                <img src="public/assets/ref-masjid.jpg" alt="Masjid E Chunna architectural illustration" loading="lazy" decoding="async">
+              </div>
+            </div>
+            
+            <div class="timeline-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span data-en="Sunday, 27th December 2026" data-ur="بروز اتوار، 27 دسمبر 2026">Sunday, 27th December 2026</span>
+            </div>
+
+            <div class="timeline-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span data-en="11:00 AM Sharp" data-ur="بوقت 11:00 بجے دن">11:00 AM Sharp</span>
+            </div>
+
+            <div class="timeline-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <strong data-en="Venue: Masjid E Chunna, Rayachoty" data-ur="مقام: مسجد ای چنا، رائےچوٹی">Venue: Masjid E Chunna, Rayachoty</strong>
+            </div>
+
+            <p class="timeline-desc" data-en="Solemn Nikah Ceremony at Masjid E Chunna, followed by a celebratory Grand Lunch (ظہرانہ) at PDR Function Hall, Chittoor Road, Rayachoty." data-ur="مسجد ای چنا میں رسم نکاح، جس کے بعد ظہرانہ (ولیمہ طعام) پی ڈی آر فنکشن ہال، چتور روڈ، رائےچوٹی میں ہوگا۔">
+              Solemn Nikah Ceremony at Masjid E Chunna, followed by a celebratory Grand Lunch (ظہرانہ) at PDR Function Hall, Chittoor Road, Rayachoty.
+            </p>
+          </article>
+
+          <!-- Event 2: WALIMA RECEPTION -->
+          <article class="timeline-event-card timeline-item">
+            <div class="timeline-card-header">
+              <div class="timeline-badge" data-en="Day 2 • Walima Reception" data-ur="دوسرا دن • محفل ولیمہ">Day 2 • Walima Reception</div>
+              <h3 class="timeline-event-title" data-en="INSHA ALLAH WALIMA RECEPTION" data-ur="ان شاء الله محفل ولیمہ">INSHA ALLAH WALIMA RECEPTION</h3>
+              <div class="timeline-ref-art timeline-ref-hall">
+                <img src="public/assets/ref-hall.jpg" alt="Ameen Memorial Hall architectural sketch" loading="lazy" decoding="async">
+              </div>
+            </div>
+            
+            <div class="timeline-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span data-en="Tuesday, 29th December 2026" data-ur="بروز منگل، 29 دسمبر 2026">Tuesday, 29th December 2026</span>
+            </div>
+
+            <div class="timeline-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span data-en="1:00 PM Onwards" data-ur="بوقت 1:00 بجے دن">1:00 PM Onwards</span>
+            </div>
+
+            <div class="timeline-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <strong data-en="Venue: Ameen Memorial Hall, Kadapa" data-ur="مقام: امین میموریل ہال، کڈپہ">Venue: Ameen Memorial Hall, Kadapa</strong>
+            </div>
+
+            <p class="timeline-desc" data-en="Joyous Walima Reception ceremony and celebratory feast at Ameen Memorial Hall, Kadapa." data-ur="امین میموریل ہال، کڈپہ میں پرمسرت ولیمہ (دعوتِ ولیمہ) کی بابرکت محفل۔">
+              Joyous Walima Reception ceremony and celebratory feast at Ameen Memorial Hall, Kadapa.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VENUES & GOOGLE MAPS SECTION -->
+    <section class="section-container" aria-label="Venues and Locations">
+      <div class="ornate-card">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <h2 class="section-title" data-en="Venues &amp; Directions" data-ur="مقامات و رہنمائی">
+          Venues &amp; Directions
+        </h2>
+        <p class="section-subtitle" data-en="Navigate With Ease" data-ur="گوگل میپس کی مدد سے پہنچیں">
+          Navigate With Ease
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <div class="venue-grid">
+          <!-- Venue 1: Masjid E Chunna -->
+          <div class="venue-card">
+            <div class="venue-card-body">
+              <span class="venue-event-tag" data-en="Day 1 • Nikah Ceremony" data-ur="پہلا دن • محفل نکاح">Day 1 • Nikah Ceremony</span>
+              <h3 class="venue-name" data-en="Masjid E Chunna" data-ur="مسجد ای چنا">Masjid E Chunna</h3>
+              <p class="venue-address" data-en="Rayachoty, Annamayya District, Andhra Pradesh 516269" data-ur="رائےچوٹی، ضلع انامیا، آندھرا پردیش 516269">
+                Rayachoty, Annamayya District, Andhra Pradesh 516269
+              </p>
+              <div class="venue-card-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=Masjid+E+Chunna+Rayachoti" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <span data-en="Open in Google Maps" data-ur="گوگل میپس پر دیکھیں">Open in Google Maps</span>
+                </a>
+              </div>
+            </div>
+            <iframe class="venue-map-iframe" src="https://maps.google.com/maps?q=Masjid%20E%20Chunna,%20Rayachoti&t=m&z=15&output=embed" loading="lazy" title="Masjid E Chunna Map"></iframe>
+          </div>
+
+          <!-- Venue 2: PDR Function Hall -->
+          <div class="venue-card">
+            <div class="venue-card-body">
+              <span class="venue-event-tag" data-en="Shukrana &amp; Wedding Feast" data-ur="شکرانہ و ظہرانہ طعام">Shukrana &amp; Wedding Feast</span>
+              <h3 class="venue-name" data-en="PDR Function Hall" data-ur="پی ڈی آر فنکشن ہال">PDR Function Hall</h3>
+              <p class="venue-address" data-en="Chittoor Road, Rayachoty, Andhra Pradesh 516269" data-ur="چتور روڈ، رائےچوٹی، آندھرا پردیش 516269">
+                Chittoor Road, Rayachoty, Andhra Pradesh 516269
+              </p>
+              <div class="venue-card-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=PDR+Function+Hall+Chittoor+Road+Rayachoty" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <span data-en="Open in Google Maps" data-ur="گوگل میپس پر دیکھیں">Open in Google Maps</span>
+                </a>
+              </div>
+            </div>
+            <iframe class="venue-map-iframe" src="https://maps.google.com/maps?q=PDR%20Function%20Hall,%20Chittoor%20Road,%20Rayachoti&t=m&z=15&output=embed" loading="lazy" title="PDR Function Hall Map"></iframe>
+          </div>
+
+          <!-- Venue 3: Ameen Memorial Hall (Walima Day 2) -->
+          <div class="venue-card">
+            <div class="venue-card-body">
+              <span class="venue-event-tag" data-en="Day 2 • Walima Reception" data-ur="دوسرا دن • محفل ولیمہ">Day 2 • Walima Reception</span>
+              <h3 class="venue-name" data-en="Ameen Memorial Hall" data-ur="امین میموریل ہال">Ameen Memorial Hall</h3>
+              <p class="venue-address" data-en="Kadapa, YSR District, Andhra Pradesh" data-ur="کڈپہ، ضلع وائی ایس آر، آندھرا پردیش">
+                Kadapa, YSR District, Andhra Pradesh
+              </p>
+              <div class="venue-card-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=Ameen+Memorial+Hall+Kadapa" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  <span data-en="Open in Google Maps" data-ur="گوگل میپس پر دیکھیں">Open in Google Maps</span>
+                </a>
+              </div>
+            </div>
+            <iframe class="venue-map-iframe" src="https://maps.google.com/maps?q=Ameen%20Memorial%20Hall,%20Kadapa&t=m&z=15&output=embed" loading="lazy" title="Ameen Memorial Hall Map"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5B. PRE-WEDDING PROGRAMS SECTION -->
+    <section class="section-container" aria-label="Pre-Wedding Programs">
+      <div class="ornate-card">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <h2 class="section-title" data-en="Pre-Wedding Programs" data-ur="ماقبل شادی کی تقریبات">
+          Pre-Wedding Programs
+        </h2>
+        <p class="section-subtitle" data-en="Haldi &amp; Mehndi Rituals" data-ur="رسم ہلدی و رسم مہندی">
+          Haldi &amp; Mehndi Rituals
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <div class="prewedding-grid">
+          <!-- Haldi Card -->
+          <div class="prewedding-card haldi-card">
+            <div class="prewedding-badge" data-en="Thursday • 24 Dec 2026" data-ur="بروز جمعرات • 24 دسمبر 2026">Thursday • 24 Dec 2026</div>
+            <div class="prewedding-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L15 9H22L16.5 13.5L18.5 20.5L12 16L5.5 20.5L7.5 13.5L2 9H9L12 2Z"/>
+              </svg>
+            </div>
+            <h3 class="prewedding-title" data-en="HALDI CEREMONY" data-ur="رسم ہلدی">HALDI CEREMONY</h3>
+            <p class="prewedding-date" data-en="24th December 2026 (24/12/26)" data-ur="24 دسمبر 2026 (24/12/26)">24th December 2026 (24/12/26)</p>
+            <p class="prewedding-desc" data-en="A joyous gathering filled with auspicious turmeric, floral blessings, and warm family laughter." data-ur="پھولوں، ہلدی کی برکت اور پیاروں کی مسکراہٹوں سے سجی پرمسرت رسم۔">
+              A joyous gathering filled with auspicious turmeric, floral blessings, and warm family laughter.
+            </p>
+          </div>
+
+          <!-- Mehndi Card -->
+          <div class="prewedding-card mehndi-card">
+            <div class="prewedding-badge" data-en="Friday • 25 Dec 2026" data-ur="بروز جمعہ • 25 دسمبر 2026">Friday • 25 Dec 2026</div>
+            <div class="prewedding-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <h3 class="prewedding-title" data-en="MEHNDI CEREMONY" data-ur="رسم مہندی">MEHNDI CEREMONY</h3>
+            <p class="prewedding-date" data-en="25th December 2026 (25/12/26)" data-ur="25 دسمبر 2026 (25/12/26)">25th December 2026 (25/12/26)</p>
+            <p class="prewedding-desc" data-en="An evening of vibrant henna patterns, festive melodies, and joyous pre-wedding celebrations." data-ur="حنا (مہندی) کی دلکش خوشبو، رنگین ڈیزائنوں اور سریلی دھنوں سے آراستہ حسین شام۔">
+              An evening of vibrant henna patterns, festive melodies, and joyous pre-wedding celebrations.
+            </p>
+          </div>
+
+          <!-- Shukrana Card -->
+          <div class="prewedding-card shukrana-card">
+            <div class="prewedding-badge" data-en="Saturday • 26 Dec 2026" data-ur="بروز ہفتہ • 26 دسمبر 2026">Saturday • 26 Dec 2026</div>
+            <div class="prewedding-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <h3 class="prewedding-title" data-en="SHUKRANA" data-ur="شکرانہ">SHUKRANA</h3>
+            <p class="prewedding-date" data-en="Saturday, 26th Dec 2026 • 8:30 PM Onwards" data-ur="ہفتہ، 26 دسمبر 2026 • بوقت 8:30 بجے شب">Saturday, 26th Dec 2026 • 8:30 PM Onwards</p>
+            <p class="prewedding-desc" data-en="A joyous gathering of thanksgiving and blessings at PDR Function Hall, Chittoor Road, Rayachoty." data-ur="خاندان اور احباب کے ساتھ پی ڈی آر فنکشن ہال، چتور روڈ، رائےچوٹی میں شکر گزاری اور دعاؤں کی بابرکت محفل۔">
+              A joyous gathering of thanksgiving and blessings at PDR Function Hall, Chittoor Road, Rayachoty.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DRESS CODE & COMPLIMENTS SECTION -->
+    <section class="section-container" aria-label="Dress Code and Best Compliments">
+      <div class="ornate-card">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+        </svg>
+        <h2 class="section-title" data-en="Dress Code" data-ur="لباس کی رہنمائی">
+          Dress Code
+        </h2>
+        <p class="section-subtitle" data-en="Elegant &amp; Festive" data-ur="روایتی و پروقار لباس">
+          Elegant &amp; Festive
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <div class="dress-code-grid">
+          <div class="dress-code-box">
+            <h4 data-en="Ladies" data-ur="خواتین">Ladies</h4>
+            <p data-en="Elegant formal / traditional attire in festive, pastel or jewel tones." data-ur="روایتی و پروقار لباس، دلکش رنگوں اور سادگی کے ساتھ۔">
+              Elegant formal / traditional attire in festive, pastel or jewel tones.
+            </p>
+          </div>
+          <div class="dress-code-box">
+            <h4 data-en="Gentlemen" data-ur="حضرات">Gentlemen</h4>
+            <p data-en="Kurta Pajama, Sherwani, or formal suit." data-ur="کرتا پائجامہ، شیروانی یا باوقار روایتی لباس۔">
+              Kurta Pajama, Sherwani, or formal suit.
+            </p>
+          </div>
+        </div>
+
+        <!-- Best Compliments From (Exact line from user card) -->
+        <div class="compliments-box">
+          <p class="compliments-title" data-en="With best compliments from:" data-ur="نیک تمناؤں کے ساتھ:">
+            With best compliments from:
+          </p>
+          <p class="compliments-names" data-en="Relatives &amp; Friends" data-ur="رشتہ دار و دوست">
+            Relatives &amp; Friends
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE RSVP & GUESTBOOK SECTION -->
+    <section class="section-container" aria-label="RSVP and Guestbook">
+      <div class="ornate-card">
+        <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <h2 class="section-title" data-en="RSVP &amp; Blessings" data-ur="شرکت کی تصدیق و دعائیں">
+          RSVP &amp; Blessings
+        </h2>
+        <p class="section-subtitle" data-en="Please Let Us Know You Will Be Joining" data-ur="اپنی شرکت سے مطلع فرمائیں">
+          Please Let Us Know You Will Be Joining
+        </p>
+
+        <div class="ornate-divider">
+          <div class="line"></div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="line"></div>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form-container">
+          <div class="form-group">
+            <label for="guest-name" class="form-label" data-en="Your Full Name *" data-ur="آپ کا نام *">Your Full Name *</label>
+            <input type="text" id="guest-name" class="form-input" placeholder="e.g. Mohammed Farooq" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-en="Will you attend? *" data-ur="کیا آپ شرکت فرما رہے ہیں؟ *">Will you attend? *</label>
+            <div class="form-radio-group">
+              <label class="radio-label">
+                <input type="radio" name="attendance" value="attending" checked>
+                <span data-en="Joyfully Attending" data-ur="خوشی سے شرکت کر رہے ہیں">Joyfully Attending</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="attendance" value="declined">
+                <span data-en="Regretfully Cannot" data-ur="معذرت کے ساتھ شریک نہیں ہو سکیں گے">Regretfully Cannot</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-count" class="form-label" data-en="Number of Guests" data-ur="مہمانوں کی تعداد">Number of Guests</label>
+            <select id="guest-count" class="form-select">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5+">5+ Guests</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="quick-wishes-wrapper">
+              <span class="quick-wishes-label" data-en="Quick Blessings (Tap to insert):" data-ur="فوری دعائیں (شامل کرنے کے لیے کلک کریں):">Quick Blessings (Tap to insert):</span>
+              <div class="quick-wishes-pills">
+                <button type="button" class="quick-wish-pill" data-text="Barakallahu Laka Wabaraka 'Alaika Wa Jama'a Bainakuma Fee Khair. May Allah bless this marriage with endless happiness and love!">🤲 Barakallahu Laka...</button>
+                <button type="button" class="quick-wish-pill" data-text="Heartiest congratulations and best wishes to dearest Uzma & Asad on your blessed wedding!">💖 Heartiest Congratulations!</button>
+                <button type="button" class="quick-wish-pill" data-text="Excited to celebrate with Uzma & Asad! May your journey together be full of joy and barakah.">🎉 Excited to Celebrate!</button>
+              </div>
+            </div>
+            <label for="guest-message" class="form-label" data-en="Your Wishes &amp; Duas" data-ur="نیک تمنائیں و دعائیہ کلمات">Your Wishes &amp; Duas</label>
+            <textarea id="guest-message" class="form-textarea" rows="3" placeholder="Send your prayers and heartfelt congratulations to the bride & groom..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.476-.15-.677.15-.2.301-.776.98-.952 1.18-.175.2-.351.226-.652.075-.3-.151-1.268-.468-2.416-1.492-.893-.797-1.496-1.782-1.672-2.083-.175-.3-.019-.462.132-.612.136-.135.301-.351.451-.527.151-.175.201-.3.301-.5.1-.2.05-.376-.025-.526-.075-.15-.677-1.631-.927-2.234-.244-.587-.492-.507-.677-.517-.175-.01-.376-.01-.577-.01-.2 0-.526.075-.802.376-.276.3-1.053 1.029-1.053 2.509s1.078 2.91 1.229 3.11c.15.2 2.122 3.24 5.141 4.544.718.31 1.278.496 1.716.635.722.23 1.38.197 1.9.12.58-.087 1.78-.727 2.03-1.43.25-.702.25-1.304.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.98.58 3.86 1.68 5.48L2 22l4.66-1.63c1.55 1.02 3.37 1.57 5.38 1.57 5.53 0 10.02-4.49 10.02-10.02C22.06 6.49 17.57 2 12.04 2zm0 18.27c-1.77 0-3.45-.49-4.9-1.38l-.35-.21-2.77.97.99-2.7-.23-.37c-.98-1.57-1.5-3.39-1.5-5.26 0-4.54 3.7-8.23 8.25-8.23 4.55 0 8.24 3.69 8.24 8.23 0 4.55-3.69 8.25-8.23 8.25z"/>
+            </svg>
+            <span data-en="Send RSVP via WhatsApp / SMS" data-ur="واٹس ایپ / ایس ایم ایس پر تصدیق بھیجیں">Send RSVP via WhatsApp / SMS</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       FOOTER / CLOSING SECTION
+       ======================================================== -->
+  <footer class="footer-section">
+    <div class="footer-thankyou-art">
+      <img src="public/assets/ref-thankyou.jpg" alt="Thank you envelope for your blessings and love" loading="lazy" decoding="async">
+    </div>
+
+    <p class="closing-message" data-en="We can't wait to celebrate with you!" data-ur="ہم آپ کے منتظر ہیں!">
+      We can't wait to celebrate with you!
+    </p>
+
+    <p class="closing-submessage" data-en="Your presence and prayers are the greatest gift on this blessed journey." data-ur="اس بابرکت سفر کے آغاز پر آپ کی موجودگی اور دعائیں ہمارے لیے سب سے بڑا تحفہ ہیں۔">
+      Your presence and prayers are the greatest gift on this blessed journey.
+    </p>
+
+    <!-- Share on WhatsApp Button -->
+    <a id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="whatsapp-share-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.276-.1-.476-.15-.677.15-.2.301-.776.98-.952 1.18-.175.2-.351.226-.652.075-.3-.151-1.268-.468-2.416-1.492-.893-.797-1.496-1.782-1.672-2.083-.175-.3-.019-.462.132-.612.136-.135.301-.351.451-.527.151-.175.201-.3.301-.5.1-.2.05-.376-.025-.526-.075-.15-.677-1.631-.927-2.234-.244-.587-.492-.507-.677-.517-.175-.01-.376-.01-.577-.01-.2 0-.526.075-.802.376-.276.3-1.053 1.029-1.053 2.509s1.078 2.91 1.229 3.11c.15.2 2.122 3.24 5.141 4.544.718.31 1.278.496 1.716.635.722.23 1.38.197 1.9.12.58-.087 1.78-.727 2.03-1.43.25-.702.25-1.304.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.51 2 2.02 6.49 2.02 12.02c0 1.98.58 3.86 1.68 5.48L2 22l4.66-1.63c1.55 1.02 3.37 1.57 5.38 1.57 5.53 0 10.02-4.49 10.02-10.02C22.06 6.49 17.57 2 12.04 2zm0 18.27c-1.77 0-3.45-.49-4.9-1.38l-.35-.21-2.77.97.99-2.7-.23-.37c-.98-1.57-1.5-3.39-1.5-5.26 0-4.54 3.7-8.23 8.25-8.23 4.55 0 8.24 3.69 8.24 8.23 0 4.55-3.69 8.25-8.23 8.25z"/>
+      </svg>
+      <span data-en="Share on WhatsApp" data-ur="واٹس ایپ پر شیئر کریں">Share on WhatsApp</span>
+    </a>
+
+    <div class="ornate-divider">
+      <div class="line"></div>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="line"></div>
+    </div>
+
+    <p style="font-family: var(--font-cinzel); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--text-muted); text-transform: uppercase;">
+      ✦ Shaik Uzma Fathima &amp; Syed Asad Hussain ✦
+    </p>
+  </footer>
+
+  <!-- ========================================================
+       MODAL LIGHTBOX: ORIGINAL CARD PREVIEW
+       ======================================================== -->
+  <div id="card-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Original Invitation Card">
+    <div class="modal-content">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      <img src="public/assets/wedding-card.jpg" alt="Original Bilingual Mint Green Wedding Invitation" class="modal-img">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
